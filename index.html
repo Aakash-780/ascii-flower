@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>flower · three.js</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <span class="topbar-title">flower &middot; three.js</span>
+      </header>
+      <main id="stage" class="stage">
+        <div class="hud" aria-live="polite">
+          <div id="hud-count" class="hud-count">0</div>
+          <div class="hud-sub">times "i love you aanya"</div>
+          <div id="hud-langs" class="hud-sub">0 languages</div>
+        </div>
+
+        <aside id="music-deck" class="music-deck" aria-label="Audio deck">
+          <div class="deck-top">
+            <div class="deck-eq" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="deck-meta">
+              <div class="deck-title">Tu</div>
+              <div class="deck-artist">for Aanya</div>
+            </div>
+            <button
+              id="deck-toggle"
+              class="deck-btn"
+              type="button"
+              aria-label="Play song"
+              aria-pressed="false"
+            >
+              <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M8.5 5.14v13.72a.75.75 0 0 0 1.14.64l10.29-6.86a.75.75 0 0 0 0-1.28L9.64 4.5a.75.75 0 0 0-1.14.64Z" />
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden aria-hidden="true">
+                <rect x="6.5" y="5" width="3.75" height="14" rx="1.2" />
+                <rect x="13.75" y="5" width="3.75" height="14" rx="1.2" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="deck-progress-wrap">
+            <div
+              id="deck-track"
+              class="deck-track"
+              role="slider"
+              tabindex="0"
+              aria-label="Seek audio"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="deck-fill" class="deck-fill"></div>
+            </div>
+            <div class="deck-times">
+              <span id="deck-current">0:00</span>
+              <span id="deck-duration">0:30</span>
+            </div>
+          </div>
+          <audio id="bg-audio" src="/tu.mp3" preload="metadata" loop></audio>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
